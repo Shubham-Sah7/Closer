@@ -1,6 +1,7 @@
 "use client"
 
-import { BellRing, ChevronDown, CircleAlert, MessageCircle, RotateCcw, SunMedium } from "lucide-react"
+import Link from "next/link"
+import { BellRing, ChevronDown, CircleAlert, FileText, MessageCircle, RotateCcw, SunMedium } from "lucide-react"
 import { Select as SelectPrimitive } from "radix-ui"
 
 import {
@@ -155,12 +156,29 @@ function Panel() {
         >
           <RotateCcw className="size-3.5" strokeWidth={1.9} />
         </button>
+        <span className="h-4 w-px bg-[#E6DFD5]" aria-hidden />
+        <Link
+          href="/case-study"
+          className="inline-flex h-7 items-center gap-1 rounded-full bg-[#fee0c4] px-2.5 text-xs font-semibold text-espresso transition-colors hover:bg-peach"
+        >
+          <FileText className="size-3" strokeWidth={2} />
+          <span className="hidden sm:inline">Case study</span>
+          <span className="sm:hidden">Notes</span>
+        </Link>
       </div>
 
-      {/* Small brand label, top left (desktop only) */}
-      <p className="fixed top-4 left-5 z-40 hidden text-xs font-semibold text-ink md:block">
-        Nearby <span className="font-normal text-stone">· prototype</span>
-      </p>
+      {/* Small brand label + v1 link, top left (desktop only) */}
+      <div className="fixed top-4 left-5 z-40 hidden items-center gap-2 text-xs md:flex">
+        <span className="font-semibold text-ink">
+          Nearby <span className="font-normal text-stone">· v2</span>
+        </span>
+        <Link
+          href="/"
+          className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-stone ring-1 ring-[#E6DFD5] transition-colors hover:text-ink"
+        >
+          View v1
+        </Link>
+      </div>
 
       {/* Push preview toast, bottom right (desktop only, only when there is one) */}
       {notice && (

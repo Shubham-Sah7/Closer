@@ -119,13 +119,21 @@ export default function CaseStudyPage() {
             <FileText className="size-3.5" />
             Whiteboarding case study
           </span>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-transform active:scale-95"
-          >
-            Open prototype
-            <ArrowRight className="size-3.5" />
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/v2"
+              className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-[#DFD7CB] transition-colors hover:bg-sand"
+            >
+              Prototype v2
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-transform active:scale-95"
+            >
+              Open prototype
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -341,13 +349,21 @@ export default function CaseStudyPage() {
                 Switch between Rahul&apos;s phone and Mom&apos;s phone or jump to any screen from the dropdown.
               </p>
             </div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full bg-espresso px-4 py-2 text-xs font-semibold text-white transition-transform active:scale-95"
-            >
-              Open prototype
-              <ArrowRight className="size-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/v2"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-cream"
+              >
+                Open v2
+              </Link>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-full bg-espresso px-4 py-2 text-xs font-semibold text-white transition-transform active:scale-95"
+              >
+                Open prototype
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

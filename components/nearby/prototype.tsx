@@ -147,10 +147,18 @@ function Panel() {
         </Link>
       </div>
 
-      {/* Small brand label, top left (desktop only) */}
-      <p className="fixed top-4 left-5 z-40 hidden text-xs font-semibold text-ink md:block">
-        Nearby <span className="font-normal text-stone">· prototype</span>
-      </p>
+      {/* Small brand label + v2 link, top left (desktop only) */}
+      <div className="fixed top-4 left-5 z-40 hidden items-center gap-2 text-xs md:flex">
+        <span className="font-semibold text-ink">
+          Nearby <span className="font-normal text-stone">· v1</span>
+        </span>
+        <Link
+          href="/v2"
+          className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-stone ring-1 ring-[#E6DFD5] transition-colors hover:text-ink"
+        >
+          Try v2
+        </Link>
+      </div>
 
       {/* Push preview toast, bottom right (desktop only, only when there is one) */}
       {notice && (
