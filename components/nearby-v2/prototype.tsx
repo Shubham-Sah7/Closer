@@ -1,6 +1,6 @@
 "use client"
 
-import { BellRing, ChevronDown, RotateCcw, SunMedium } from "lucide-react"
+import { BellRing, ChevronDown, CircleAlert, MessageCircle, RotateCcw, SunMedium } from "lucide-react"
 import { Select as SelectPrimitive } from "radix-ui"
 
 import {
@@ -60,6 +60,8 @@ function Panel() {
     childName,
     notice,
     resetToQuietMorning,
+    scenarioMissed,
+    scenarioSmsReply,
     resetAll,
     childScreen,
     setChildScreen,
@@ -128,6 +130,24 @@ function Panel() {
         </button>
         <button
           type="button"
+          title="Missed check-in: no reply, automatic call unanswered"
+          aria-label="Missed check-in scenario"
+          onClick={scenarioMissed}
+          className="hidden size-7 place-items-center rounded-full text-clay hover:bg-sand md:grid"
+        >
+          <CircleAlert className="size-3.5" strokeWidth={1.9} />
+        </button>
+        <button
+          type="button"
+          title={`${parentName} has no smartphone and replies to the SMS`}
+          aria-label="SMS reply scenario"
+          onClick={scenarioSmsReply}
+          className="hidden size-7 place-items-center rounded-full text-[#6C4298] hover:bg-sand md:grid"
+        >
+          <MessageCircle className="size-3.5" strokeWidth={1.9} />
+        </button>
+        <button
+          type="button"
           title="Reset"
           aria-label="Reset prototype"
           onClick={resetAll}
@@ -147,7 +167,7 @@ function Panel() {
         <div className="fixed right-5 bottom-5 z-40 hidden max-w-[260px] items-start gap-2.5 rounded-xl bg-ink px-3.5 py-3 text-xs text-white shadow-lg md:flex">
           <BellRing className="mt-0.5 size-4 shrink-0 text-sun" strokeWidth={1.8} />
           <span className="leading-snug">
-            <span className="block text-[10.5px] text-[#C8C0B8]">Push to {childName}</span>
+            <span className="block text-[10.5px] text-[#C8C0B8]">Notification</span>
             <span className="font-medium">{notice}</span>
           </span>
         </div>
@@ -213,7 +233,7 @@ function ScreenSelect({
             Activity
           </SelectItem>
           <SelectItem value="child:help" className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium focus:bg-[#F5EFE7] focus:text-ink">
-            Care
+            Family
           </SelectItem>
         </SelectGroup>
         <SelectSeparator className="my-1 bg-[#EFE8DE]" />
@@ -234,7 +254,7 @@ function ScreenSelect({
             Routine
           </SelectItem>
           <SelectItem value="parent:activity" className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium focus:bg-[#F5EFE7] focus:text-ink">
-            Updates
+            Family
           </SelectItem>
           <SelectItem value="parent:help" className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium focus:bg-[#F5EFE7] focus:text-ink">
             Help

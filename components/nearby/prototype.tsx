@@ -1,6 +1,7 @@
 "use client"
 
-import { BellRing, ChevronDown, RotateCcw, SunMedium } from "lucide-react"
+import Link from "next/link"
+import { BellRing, ChevronDown, FileText, RotateCcw, SunMedium } from "lucide-react"
 import { Select as SelectPrimitive } from "radix-ui"
 
 import {
@@ -135,6 +136,15 @@ function Panel() {
         >
           <RotateCcw className="size-3.5" strokeWidth={1.9} />
         </button>
+        <span className="h-4 w-px bg-[#E6DFD5]" aria-hidden />
+        <Link
+          href="/case-study"
+          className="inline-flex h-7 items-center gap-1 rounded-full bg-[#fee0c4] px-2.5 text-xs font-semibold text-espresso transition-colors hover:bg-peach"
+        >
+          <FileText className="size-3" strokeWidth={2} />
+          <span className="hidden sm:inline">Case study</span>
+          <span className="sm:hidden">Notes</span>
+        </Link>
       </div>
 
       {/* Small brand label, top left (desktop only) */}

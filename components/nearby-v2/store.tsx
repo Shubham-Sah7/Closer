@@ -151,10 +151,10 @@ export const MEDICAL_CARD = {
 }
 
 export const MISSED_STAGES: { stage: Exclude<MissedStage, 0>; title: string; time: string }[] = [
-  { stage: 1, title: "Reminder chime on her phone", time: "8:30 AM" },
+  { stage: 1, title: "Reminder chime on their phone", time: "8:30 AM" },
   { stage: 2, title: "Automatic call, not answered", time: "10:00 AM" },
   { stage: 3, title: "You and Priya alerted", time: "10:05 AM" },
-  { stage: 4, title: "Mrs. Verma asked to knock", time: "Next" },
+  { stage: 4, title: "Mrs. Verma asked to knock", time: "Just now" },
 ]
 
 const SEED_EVENTS: FeedEvent[] = [
@@ -246,6 +246,8 @@ type Store = {
 
   /** Missed check-in chain and who has taken charge of the current alert. */
   missedStage: MissedStage
+  /** Set when someone nearby confirms the parent is fine after a missed check-in. */
+  reassured: { by: string; time: string } | null
   handledBy: string | null
   handleIt: () => void
   askNearby: (memberId: string) => void
@@ -298,6 +300,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
   const [messages, setMessages] = useState<Message[]>(SEED_MESSAGES)
   const [missedStage, setMissedStage] = useState<MissedStage>(0)
   const [handledBy, setHandledBy] = useState<string | null>(null)
+  const [reassured, setReassured] = useState<{ by: string; time: string } | null>(null)
   const [sharing, setSharingState] = useState<Record<ShareKey, boolean>>(ALL_SHARED)
   const [quietDay, setQuietDay] = useState(false)
   const [family] = useState<FamilyMember[]>(SEED_FAMILY)
@@ -352,6 +355,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
       )
       // A check-in ends any missed-check-in chain.
       clearTimers()
+      setReassured(null)
       setMissedStage(0)
       setHandledBy(null)
     },
@@ -457,16 +461,17 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
         { id: nextId(), kind: "escalate", title: `Asked ${m.name} to check on ${parentName}`, detail: `${m.relation} · ${m.city}`, time: nowLabel(), by: "child" },
         ...prev,
       ])
-      setNotice(`SMS to ${m.name}: Could you knock on ${parentName}'s door? ${childName} can't reach her.`)
+      setNotice(`SMS to ${m.name}: Could you knock on ${parentName}'s door? ${childName} can't get through.`)
       // The neighbour reports back a few seconds later.
       timers.current.push(
         setTimeout(() => {
           setMissedStage(0)
           setSosActive(false)
           setHandledBy(null)
+          setReassured({ by: m.name, time: nowLabel() })
           push(
-            { kind: "escalate", title: `${m.name}: "She's fine, her phone was on silent"`, detail: `${parentName} will check in now`, by: "parent" },
-            `${m.name}: "${parentName} is fine, her phone was on silent."`
+            { kind: "escalate", title: `${m.name}: "All fine, the phone was on silent"`, detail: `${parentName} will check in now`, by: "parent" },
+            `${m.name}: "${parentName} is fine, the phone was on silent."`
           )
         }, 4500)
       )
@@ -547,6 +552,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
     setNotice(null)
     setMissedStage(0)
     setHandledBy(null)
+    setReassured(null)
     setQuietDay(false)
   }, [clearTimers])
 
@@ -622,11 +628,20 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
     if (poorRun >= 2) insights.push({ id: "sleep", tone: "warn", text: `Slept poorly ${poorRun} nights in a row` })
     const bps = [...past.map((p) => p.bp), ...checkIns.flatMap((c) => (c.answers?.bp ? [c.answers.bp] : []))]
     const sys = bps.map((b) => Number(b.split("/")[0])).filter((n) => n > 0)
-    if (sys.length >= 3 && Math.max(...sys.slice(-2)) >= 135 && sys[sys.length - 1] >= sys[0])
-      insights.push({ id: "bp", tone: "warn", text: `BP higher than usual this week (${bps[0]} → ${bps[bps.length - 1]})` })
+    const peakIdx = sys.indexOf(Math.max(...sys))
+    if (sys.length >= 3 && sys[peakIdx] >= 135) {
+      const back = sys[sys.length - 1] < 135 && peakIdx !== sys.length - 1
+      insights.push({
+        id: "bp",
+        tone: back ? "ok" : "warn",
+        text: back
+          ? `BP went up to ${bps[peakIdx]} mid-week, back to ${bps[bps.length - 1]} today`
+          : `BP higher than usual (${bps[peakIdx]})`,
+      })
+    }
     const lowDays = past.filter((p) => p.mood !== "good").length + (lastCheckIn?.mood && lastCheckIn.mood !== "good" ? 1 : 0)
     if (lowDays >= 2) insights.push({ id: "mood", tone: "warn", text: `Mood below usual on ${lowDays} days this week` })
-    if (insights.length === 0) insights.push({ id: "ok", tone: "ok", text: "Nothing unusual this week" })
+    if (!insights.some((i) => i.tone === "warn")) insights.push({ id: "ok", tone: "ok", text: "Nothing unusual this week" })
 
     return {
       role,
@@ -666,6 +681,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
       sendMessage,
       markParentRead,
       missedStage,
+      reassured,
       handledBy,
       handleIt,
       askNearby,
@@ -712,6 +728,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
     sendMessage,
     markParentRead,
     missedStage,
+    reassured,
     handledBy,
     handleIt,
     askNearby,
