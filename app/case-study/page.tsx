@@ -29,12 +29,12 @@ export default function CaseStudyPage() {
       <main className="mx-auto max-w-[680px] px-5 py-12">
         <header>
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-            Nearby — Whiteboarding Notes
+            Nearby: Whiteboarding Notes
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
-            Notes from a whiteboarding session with Akhil on helping adults stay close to ageing parents who live in
-            another city. We talked through more details in the room than what is written on the board, so the extra
-            context and final summary are documented below too.
+            Notes from a whiteboarding round with Akhil on helping adults stay close to their ageing parents from
+            another city. We talked through more things in person than what is on the board, so those extra notes and
+            the final solution summary are written here too.
           </p>
         </header>
 
@@ -48,7 +48,7 @@ export default function CaseStudyPage() {
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
           <h2 className="text-lg font-semibold text-neutral-900">Who it is for</h2>
-          <p className="mt-1 text-sm text-neutral-500">Users we mapped during the first round</p>
+          <p className="mt-1 text-sm text-neutral-500">Users we listed in the first round</p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-700">
             <li>
               <span className="font-medium text-neutral-900">Primary users:</span> working professionals and students
@@ -62,63 +62,63 @@ export default function CaseStudyPage() {
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
           <h2 className="text-lg font-semibold text-neutral-900">Assumptions and constraints</h2>
-          <p className="mt-1 text-sm text-neutral-500">Starting boundaries we agreed on</p>
+          <p className="mt-1 text-sm text-neutral-500">Starting limits we kept in mind</p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-700">
             <li>Parents are 50+ and live in a different city or state from their children.</li>
-            <li>Both have smartphones (with a lightweight SMS/call option discussed if a parent avoids apps).</li>
-            <li>Built within a 3-month window and kept inexpensive to run.</li>
+            <li>Both sides have smartphones (we also noted an SMS or call option if a parent avoids apps).</li>
+            <li>3 month build timeline and low cost to run.</li>
           </ul>
         </section>
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
           <h2 className="text-lg font-semibold text-neutral-900">Pain points</h2>
-          <p className="mt-1 text-sm text-neutral-500">What makes distance hard day to day</p>
+          <p className="mt-1 text-sm text-neutral-500">Why living far apart gets stressful</p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-700">
-            <li>No regular communication and missing daily updates.</li>
-            <li>Busy work schedules make checking in every few hours hard.</li>
-            <li>Emotionally heavy—children worry quietly, and parents do not want to disturb them.</li>
-            <li>Needing small daily assistance without turning life into a checklist.</li>
+            <li>No regular communication and missing day to day updates.</li>
+            <li>Work gets busy, so calling every few hours is not realistic.</li>
+            <li>It feels emotionally heavy. Children worry quietly, and parents do not want to bother them.</li>
+            <li>Small daily help is missing when everyone lives far away.</li>
             <li>
               <span className="font-medium text-neutral-900">Emergency help (most important):</span> reaching family
-              immediately if something goes wrong.
+              right away if something goes wrong.
             </li>
           </ul>
         </section>
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
-          <h2 className="text-lg font-semibold text-neutral-900">What we decided to include</h2>
-          <p className="mt-1 text-sm text-neutral-500">Core features shaped from the pain points</p>
+          <h2 className="text-lg font-semibold text-neutral-900">What we put in the solution</h2>
+          <p className="mt-1 text-sm text-neutral-500">Main parts we decided to build</p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-700">
-            <li>One simple daily check-in so parents can share how they feel in a tap.</li>
-            <li>Gentle reminders for medicines, water, and a short walk.</li>
-            <li>Voice notes for days when typing feels tedious.</li>
-            <li>One-tap SOS and call button for emergencies.</li>
-            <li>Primary and secondary family contacts, with privacy controls owned by the parent.</li>
+            <li>One simple daily check-in so parents can tap once and let their child know how they feel.</li>
+            <li>Friendly reminders for medicines, water, and a short walk.</li>
+            <li>Voice notes for times when typing feels like too much.</li>
+            <li>One clear Help button for emergencies.</li>
+            <li>Primary and secondary family members, with privacy owned by the parent.</li>
           </ul>
         </section>
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
           <h2 className="text-lg font-semibold text-neutral-900">User flow and early screens</h2>
-          <p className="mt-1 text-sm text-neutral-500">From install to daily use</p>
+          <p className="mt-1 text-sm text-neutral-500">From getting started to daily check-ins</p>
           <p className="mt-3 text-[15px] leading-relaxed text-neutral-700">
             Flow: Download app → Onboarding → Create profile → Invite → Privacy.
           </p>
           <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-700">
-            We also wrote down a key question on the board: can it work without the parent setting up a complex
-            account? Using an invite link (or falling back to an SMS reply) keeps onboarding effortless for parents,
-            while keeping notification preferences personal.
+            On the board we also asked: what if a parent does not want to set up another app? Using an invite link (or
+            replying through a simple text message) makes it easier for them to get started while still keeping alerts
+            personal.
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-neutral-700">
-            <li>Parent dashboard — greeting, mood check, medication reminder, emergency shortcut.</li>
-            <li>Check-in — mood, quick note, or voice message.</li>
-            <li>Routine &amp; reminders — medicines, walk, and simple streaks.</li>
-            <li>Emergency — one button to call and alert family.</li>
+            <li>Parent dashboard: greeting, how are you feeling, medicine reminder, emergency shortcut.</li>
+            <li>Check-in: quick mood tap, short note, or voice message.</li>
+            <li>Routine and reminders: medicines, water, stretching, and walks.</li>
+            <li>Emergency: one tap to call and alert the family.</li>
           </ul>
         </section>
 
         <section className="mt-8 border-t border-neutral-200 pt-8">
-          <h2 className="text-lg font-semibold text-neutral-900">Whiteboard and early explorations</h2>
-          <p className="mt-1 text-sm text-neutral-500">Snapshots from the session and first layout drafts</p>
+          <h2 className="text-lg font-semibold text-neutral-900">Whiteboard and early drafts</h2>
+          <p className="mt-1 text-sm text-neutral-500">Photos from the whiteboard and first screen ideas</p>
 
           <div className="mt-5 space-y-8">
             <figure>
@@ -133,7 +133,7 @@ export default function CaseStudyPage() {
                 />
               </div>
               <figcaption className="mt-2 text-xs text-neutral-500">
-                Discovery board — problem statement, users, assumptions, and pain points.
+                Discovery board: problem statement, users, assumptions, and pain points.
               </figcaption>
             </figure>
 
@@ -149,7 +149,7 @@ export default function CaseStudyPage() {
                 />
               </div>
               <figcaption className="mt-2 text-xs text-neutral-500">
-                Flow board — onboarding sequence, screen list, and notification settings.
+                Flow board: onboarding steps, early screen list, and notification settings.
               </figcaption>
             </figure>
 
@@ -165,35 +165,40 @@ export default function CaseStudyPage() {
                 />
               </div>
               <figcaption className="mt-2 text-xs text-neutral-500">
-                Early layout exploration (CareLink) before simplifying the screens.
+                First UI draft (CareLink) before we simplified the screens.
               </figcaption>
             </figure>
           </div>
         </section>
 
         <section className="mt-10 border-t border-neutral-200 pt-8">
-          <h2 className="text-lg font-semibold text-neutral-900">Summary</h2>
+          <h2 className="text-lg font-semibold text-neutral-900">Summary: how this solves the problem</h2>
           <p className="mt-1 text-sm text-neutral-500">
-            Things discussed with Akhil beyond what is on the board
+            Closing the gap for adults who live far away, plus the extra points from our talk with Akhil
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-neutral-700">
             <li>
-              <span className="font-medium text-neutral-900">Respectful, not tracking:</span> parents choose what they
-              send—a mood tap, a medicine check, or a voice note—rather than feeling monitored.
+              <span className="font-medium text-neutral-900">Peace of mind without calling all day:</span> one morning
+              check-in tap or short voice note tells the adult child that Mom is okay, taking away the constant worry
+              during busy workdays.
             </li>
             <li>
-              <span className="font-medium text-neutral-900">Both sides need onboarding:</span> we built both the
-              child&apos;s setup and Mom&apos;s own setup so parents can pick which child gets updates and when their
-              morning chime goes off.
+              <span className="font-medium text-neutral-900">Shared by choice, not tracked:</span> parents pick what
+              they want to share (mood, medicine check, or a quick note) so it feels caring instead of intrusive.
             </li>
             <li>
-              <span className="font-medium text-neutral-900">Calm escalation if missed:</span> if a check-in is missed,
-              start with a gentle reminder, then a call, and only then notify another family member or nearby contact.
+              <span className="font-medium text-neutral-900">A backup if a day is missed:</span> when a check-in does
+              not come in, it starts gently with a reminder, then a call, and only then alerts a secondary family member
+              or nearby contact.
             </li>
             <li>
-              <span className="font-medium text-neutral-900">Simpler than early drafts:</span> the first mockups had
-              too many numbers and buttons on one screen; we cut that down to one calm check-in card and a short daily
-              routine list to fit the 3-month, low-cost goal.
+              <span className="font-medium text-neutral-900">Immediate help when it matters most:</span> one clear Help
+              button calls the child and notifies the family right away, solving the biggest fear on both sides.
+            </li>
+            <li>
+              <span className="font-medium text-neutral-900">Simple enough for 50+ parents and a 3 month build:</span>{" "}
+              we cut out the cluttered numbers from our early drafts and focused on easy onboarding on both sides, one
+              calm check-in screen, and a simple routine list.
             </li>
           </ul>
         </section>
