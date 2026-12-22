@@ -4,6 +4,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+    --color-cream: #faf7f2;
+    --color-sand: #efe8de;
+    --color-ink: #231e1b;
+    --color-stone: #877d74;
+    --color-sun: #ffc23c;
+    --color-sun-deep: #f4a91a;
+    --color-sun-soft: #fff2cc;
+    --color-peach: #fde0c6;
+    --color-espresso: #5b2e13;
+    --color-apricot: #e57a2e;
+    --color-blush: #fceae2;
+    --color-lilac: #eae2fa;
+    --color-moss: #4a7d41;
+    --color-moss-soft: #e6f1d8;
+    --color-clay: #df6446;
+    --color-clay-deep: #b44128;
+    --color-clay-soft: #fce2db;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
@@ -119,11 +139,20 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
