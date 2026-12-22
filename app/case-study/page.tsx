@@ -31,11 +31,19 @@ export default function CaseStudyPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
             Nearby: Whiteboarding Notes
           </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
-            Notes from a whiteboarding round with Akhil on helping adults stay close to their ageing parents from
-            another city. We talked through more things in person than what is on the board, so those extra notes and
-            the final solution summary are written here too.
-          </p>
+          <div className="mt-5 rounded-md border border-neutral-300 bg-neutral-50 p-4 text-[14.5px] leading-relaxed text-neutral-700">
+            <p className="font-semibold text-neutral-900">
+              What is documented here
+            </p>
+            <p className="mt-1.5">
+              This covers what we did on the whiteboard with Akhil: the problem statement, user groups, assumptions,
+              pain points, user flow, early screen ideas, and our first UI drafts.
+            </p>
+            <p className="mt-2">
+              We also discussed a lot of great things in person that were not documented on the board at the time. Those
+              extra points and how everything solves the problem are written in the summary at the end.
+            </p>
+          </div>
         </header>
 
         <section className="mt-10 border-t border-neutral-200 pt-8">
