@@ -641,7 +641,7 @@ export function NearbyProvider({ children }: { children: React.ReactNode }) {
     }
     const lowDays = past.filter((p) => p.mood !== "good").length + (lastCheckIn?.mood && lastCheckIn.mood !== "good" ? 1 : 0)
     if (lowDays >= 2) insights.push({ id: "mood", tone: "warn", text: `Mood below usual on ${lowDays} days this week` })
-    if (!insights.some((i) => i.tone === "warn")) insights.push({ id: "ok", tone: "ok", text: "Nothing unusual this week" })
+    if (insights.length === 0) insights.push({ id: "ok", tone: "ok", text: "Nothing unusual this week" })
 
     return {
       role,
